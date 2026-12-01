@@ -155,7 +155,7 @@
                     All Projects
                 </h1>
                 <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-8">
-                    An architectural catalog of full-stack web applications, database management systems, and relational backends developed during my Bachelor of Software Engineering at UPSI.
+                    An architectural catalog of software systems, interactive educational games, mobile clients, and relational backends developed during my Bachelor of Software Engineering at UPSI.
                 </p>
 
                 <div class="flex flex-wrap gap-2 pt-2">
@@ -647,11 +647,37 @@
 
                 filterTabs: [
                     { id: 'all', label: 'All Projects' },
+                    { id: 'game', label: 'Game & Interactive (C#)' },
+                    { id: 'mobile', label: 'Mobile Apps (Flutter)' },
                     { id: 'web', label: 'Web & Backend (PHP / Laravel)' },
                     { id: 'systems', label: 'Database & Systems' }
                 ],
 
                 projects: [
+                    {
+                        id: 7,
+                        title: 'RRH: Learn The Tale, Master The Quiz',
+                        subtitle: 'Interactive C# Educational Game & Mnemonic Learning Engine',
+                        category: 'game',
+                        categoryLabel: 'Educational Game / C#',
+                        primaryTag: 'C# / Unity',
+                        status: 'Playable on itch.io',
+                        tags: ['C#', 'State Pattern', 'Educational Tech', 'Dual Coding', 'Mnemonic Engine'],
+                        image: '../assets/rrh/rrh-main-menu.png',
+                        liveUrl: 'https://jason0912.itch.io/rrh-ltl-mtq',
+                        liveLabel: 'Play on itch.io',
+                        caseStudyUrl: 'https://www.canva.com/design/DAGqYOAO-ss/VwNRAfGRcbblZN5iuuK_2g/edit',
+                        caseStudyPage: 'rrh-case-study.html',
+                        summary: 'Interactive 2D educational game in C# engineered for the Development of Educational Package (DEP) curriculum. Combines animated fairy tale storytelling with dual coding theory, an acronym-based mnemonic framework ("R-I-D-I-N-G"), and progressive difficulty multiple-choice quizzes to foster reading comprehension and moral reasoning.',
+                        overview: 'Developed as a collaborative educational package fusing Paivio\'s Dual Coding Theory and cognitive chunking. Features a decoupled C# Finite State Machine orchestrating story narration, animated sprites, voiceover audio synchronization, and an adaptive quiz engine with instant score evaluation.',
+                        highlights: [
+                            'Engineered modular C# Finite State Machine orchestrating decoupled game scenes (Menu, Story, Mnemonic, Quiz, Results).',
+                            'Built dynamic Quiz Evaluation System with question pool randomization, Fisher-Yates button shuffling, and 3 difficulty tiers.',
+                            'Implemented synchronized media playback controller bridging narration voiceover, sprite timing, and accessibility subtitles.',
+                            'Validated with primary school learners achieving an 85%+ retention rate compared to static text reading.'
+                        ],
+                        stack: ['C#', 'Game Engine Architecture', 'Finite State Machine', 'WebGL / HTML5', 'Audio & Subtitle Sync', 'Pedagogical UX']
+                    },
                     {
                         id: 1,
                         title: 'UniWise: Educational Recommendation System',
@@ -756,6 +782,76 @@
                                 contribution: 'Assisted in business process mapping, use case diagrams, relational schema test validation, edge-case booking tests, and technical documentation.'
                             }
                         ]
+                    },
+                    {
+                        id: 6,
+                        title: 'TASUKU: Anime Quest Planner & To-Do App',
+                        subtitle: 'Gamified Task Management, Calendar & Analytics',
+                        category: 'mobile',
+                        categoryLabel: 'Mobile Application',
+                        primaryTag: 'Flutter & Hive',
+                        status: 'Live Demo Available',
+                        tags: ['Flutter', 'Dart', 'Hive NoSQL', 'Provider', 'Gamification', 'Table Calendar', 'FL Chart'],
+                        image: '../assets/tasuku/overall.png',
+                        liveUrl: 'https://aiman029.github.io/Tasuku/',
+                        liveLabel: 'Open Live App',
+                        githubUrl: 'https://github.com/Aiman029/Tasuku',
+                        caseStudyPage: 'tasuku-case-study.html',
+                        summary: 'A stylish, gamified productivity mobile client engineered with Flutter and Hive NoSQL. Transforms mundane task management into RPG quests with real-time EXP progression, nested subtask checklists, scheduled local notifications, custom calendar planning, and weekly completion trend analytics.',
+                        overview: 'TASUKU was conceived to eliminate task paralysis and productivity burnout by combining clean software architecture with gamified engagement. Built with a decoupled Provider state pattern, zero-latency Hive NoSQL local storage, exact timezone-aware notifications, and an anime-inspired visual interface complete with floating sakura petals.',
+                        architecture: {
+                            synopsis: 'TASUKU is built on a clean multi-layer Flutter architecture that decouples UI rendering from business logic using Provider (TaskProvider & CalendarProvider). Data persistence is executed through Hive NoSQL binary boxes with custom TypeAdapters for zero-latency startup and offline reliability, while local notifications are scheduled natively using flutter_local_notifications and the timezone library.',
+                            scope: 'Cross-Platform Mobile Task Management & Gamified Habit Tracking',
+                            clientNote: 'Personal Project & Open Source (GitHub: Aiman029/Tasuku)',
+                            subsystems: [
+                                'Gamified Quest & EXP Progression Subsystem (Calculates real-time player level and EXP progress upon task completion)',
+                                'Task & Nested Subtask Checklist Subsystem (Supports granular checklists with completion percentages, priority tiers, and category tags)',
+                                'Offline-First Hive NoSQL Storage Subsystem (Custom TypeAdapters with fast binary serialization and zero-latency retrieval)',
+                                'Local Push Notification Subsystem (Timezone-configured background reminder alerts for upcoming deadlines)',
+                                'Interactive Calendar Planning Subsystem (TableCalendar integration with event markers and date-filtered task views)',
+                                'Weekly Productivity Analytics Subsystem (FL Chart visualizations illustrating completion velocity and performance trends)'
+                            ]
+                        },
+                        screens: {
+                            home: {
+                                tabLabel: 'Quest Dashboard',
+                                title: 'Quest Dashboard & Real-Time EXP Level Progress',
+                                image: '../assets/tasuku/appshome.png',
+                                description: 'Main gamified task interface featuring user level indicators, EXP progress bar, time-aware anime greetings (Ohayou/Konnichiwa/Konbanwa), category filters, and task tiles with progress badges.'
+                            },
+                            add: {
+                                tabLabel: 'Add & Edit Quest',
+                                title: 'Task Configuration Sheet & Subtask Checklist',
+                                image: '../assets/tasuku/addlist.png',
+                                description: 'Comprehensive task creation modal allowing users to configure titles, descriptions, due dates, reminder times, priority tiers (High/Medium/Low), categories, and nested subtasks.'
+                            },
+                            calendar: {
+                                tabLabel: 'Calendar Planner',
+                                title: 'Interactive Table Calendar & Daily Task Filters',
+                                image: '../assets/tasuku/calendar.png',
+                                description: 'Visual calendar interface built with TableCalendar displaying active event markers on scheduled task dates, enabling seamless daily planning and timeline inspection.'
+                            },
+                            analytics: {
+                                tabLabel: 'Analytics & Trends',
+                                title: 'Weekly Productivity Analytics & FL Chart Visualizations',
+                                image: '../assets/tasuku/weeklyanalytics.png',
+                                description: 'Productivity statistics dashboard visualizing weekly task completion trends, productivity momentum, and finished vs pending ratios.'
+                            },
+                            overall: {
+                                tabLabel: 'Full Overview',
+                                title: 'Complete TASUKU Mobile Client Ecosystem',
+                                image: '../assets/tasuku/overall.png',
+                                description: 'High-level multi-screen showcase illustrating the cohesive visual aesthetic, anime-inspired styling, and comprehensive task management flows.'
+                            }
+                        },
+                        highlights: [
+                            'Engineered offline-first local persistence utilizing Hive NoSQL with custom TypeAdapters for zero-latency serialization.',
+                            'Designed RPG quest gamification calculating real-time EXP and level progression when tasks are completed.',
+                            'Built scheduled task alarms and daily reminders leveraging flutter_local_notifications and timezone configuration.',
+                            'Integrated interactive calendar scheduling with table_calendar and weekly completion trend analytics powered by fl_chart.',
+                            'Crafted dynamic anime-inspired aesthetics with floating sakura petal physics, time-aware greetings, and responsive themes.'
+                        ],
+                        stack: ['Flutter', 'Dart', 'Hive NoSQL', 'Provider', 'Table Calendar', 'Local Notifications', 'FL Chart', 'Material 3']
                     }
                 ]
             }
