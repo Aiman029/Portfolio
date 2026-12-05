@@ -37,7 +37,7 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #FF6B2B;
+    background: #0088FF;
     border-radius: 99px;
 }
 
@@ -58,8 +58,8 @@ body::before {
     width: 100%;
     transform-origin: 0% 50%;
     will-change: transform;
-    background: linear-gradient(90deg, #FF6B2B 0%, #FF8F5C 50%, #FF6B2B 100%);
-    box-shadow: 0 0 10px rgba(255, 107, 43, 0.55);
+    background: linear-gradient(90deg, #0088FF 0%, #38BDF8 50%, #0088FF 100%);
+    box-shadow: 0 0 10px rgba(0, 136, 255, 0.55);
     transition: transform 75ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -212,7 +212,7 @@ a.hover\:underline::after {
     left: 0;
     width: 100%;
     height: 1.5px;
-    background: #FF6B2B;
+    background: #0088FF;
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -247,54 +247,54 @@ a.hover\:underline:focus-visible::after {
                 border-color 220ms ease;
 }
 
-.grid > .project-card:nth-child(1),
-.grid > article.project-card:nth-child(1) {
+.grid > .project-card:not(.tech-card):nth-child(1),
+.grid > article.project-card:not(.tech-card):nth-child(1) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
 }
 
-.grid > .project-card:nth-child(2),
-.grid > article.project-card:nth-child(2) {
+.grid > .project-card:not(.tech-card):nth-child(2),
+.grid > article.project-card:not(.tech-card):nth-child(2) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
 }
 
-.grid > .project-card:nth-child(3),
-.grid > article.project-card:nth-child(3) {
+.grid > .project-card:not(.tech-card):nth-child(3),
+.grid > article.project-card:not(.tech-card):nth-child(3) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
 }
 
-.grid > .project-card:nth-child(4),
-.grid > article.project-card:nth-child(4) {
+.grid > .project-card:not(.tech-card):nth-child(4),
+.grid > article.project-card:not(.tech-card):nth-child(4) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
 }
 
-.grid > .project-card:nth-child(5) {
+.grid > .project-card:not(.tech-card):nth-child(5) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
 }
 
-.grid > .project-card:nth-child(6) {
+.grid > .project-card:not(.tech-card):nth-child(6) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 600ms both;
 }
 
-.grid > .project-card:nth-child(7) {
+.grid > .project-card:not(.tech-card):nth-child(7) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
 }
 
-.grid > .project-card:nth-child(8) {
+.grid > .project-card:not(.tech-card):nth-child(8) {
     animation: card-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 800ms both;
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 42px -10px rgba(255, 107, 43, 0.28),
+    box-shadow: 0 20px 42px -10px rgba(0, 136, 255, 0.28),
                 0 10px 24px -5px rgba(0, 0, 0, 0.08);
-    border-color: rgba(255, 107, 43, 0.6) !important;
+    border-color: rgba(0, 136, 255, 0.6) !important;
 }
 
 .dark .project-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 22px 52px -10px rgba(255, 107, 43, 0.40),
+    box-shadow: 0 22px 52px -10px rgba(0, 136, 255, 0.40),
                 0 12px 30px -5px rgba(0, 0, 0, 0.80);
-    border-color: rgba(255, 107, 43, 0.65) !important;
+    border-color: rgba(0, 136, 255, 0.65) !important;
 }
 
 .photo-frame {
@@ -443,9 +443,9 @@ a.hover\:underline:focus-visible::after {
     background: linear-gradient(
         105deg,
         transparent 0%,
-        rgba(255, 107, 43, 0.08) 35%,
-        rgba(255, 255, 255, 0.30) 50%,
-        rgba(255, 107, 43, 0.08) 65%,
+        rgba(0, 136, 255, 0.08) 35%,
+        rgba(56, 189, 248, 0.30) 50%,
+        rgba(0, 136, 255, 0.08) 65%,
         transparent 100%
     );
     transform: skewX(-20deg);
@@ -458,9 +458,9 @@ a.hover\:underline:focus-visible::after {
     background: linear-gradient(
         105deg,
         transparent 0%,
-        rgba(255, 107, 43, 0.12) 35%,
-        rgba(255, 255, 255, 0.18) 50%,
-        rgba(255, 107, 43, 0.12) 65%,
+        rgba(0, 136, 255, 0.12) 35%,
+        rgba(56, 189, 248, 0.20) 50%,
+        rgba(0, 136, 255, 0.12) 65%,
         transparent 100%
     );
 }
@@ -478,8 +478,8 @@ a.hover\:underline:focus-visible::after {
 
 .tech-card:hover .tech-icon-box {
     transform: scale(1.1) translateY(-2px);
-    box-shadow: 0 0 20px rgba(255, 107, 43, 0.38);
-    border-color: rgba(255, 107, 43, 0.6);
+    box-shadow: 0 0 20px rgba(0, 136, 255, 0.38);
+    border-color: rgba(0, 136, 255, 0.6);
 }
 
 .btn-shimmer {
@@ -555,7 +555,7 @@ a.btn-shimmer:active,
 #certifications.section-animate { animation-delay: 450ms; }
 
 :focus-visible {
-    outline: 2px solid #FF6B2B !important;
+    outline: 2px solid #0088FF !important;
     outline-offset: 3px !important;
 }
 
@@ -660,4 +660,63 @@ a.btn-shimmer:active,
         transform: none !important;
     }
 
+}
+
+/* ========================================================
+   AMBIENT MESH BACKGROUND & GLASSMORPHISM SURFACE SYSTEM
+   ======================================================== */
+body {
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 136, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 32%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 78%, rgba(14, 165, 233, 0.11) 0%, transparent 50%);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+}
+
+.dark body {
+    background-image:
+        radial-gradient(circle at 15% 22%, rgba(0, 136, 255, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 85% 40%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(2, 132, 199, 0.09) 0%, transparent 50%);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+}
+
+/* Frosted Glass Surface on Section Cards */
+.project-card,
+.contact-card {
+    background: rgba(255, 255, 255, 0.62) !important;
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-color: rgba(255, 255, 255, 0.78) !important;
+    box-shadow:
+        0 8px 30px -10px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .project-card,
+.dark .contact-card {
+    background: rgba(24, 24, 27, 0.58) !important;
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 10px 34px -10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle glass transparency for tinted alternating sections */
+section#tech-stack,
+section#languages {
+    background: rgba(226, 236, 246, 0.42) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.dark section#tech-stack,
+.dark section#languages {
+    background: rgba(15, 23, 42, 0.32) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }

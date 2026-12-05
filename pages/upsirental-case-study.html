@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" x-data="upsiRentalCaseStudyApp()" :class="{'dark': dark}" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UpsiRent-I Case Study | Muhammad Aiman Hafiz</title>
+    <meta name="description"
+        content="Case study of UpsiRent-I — AI-powered student housing, homestay, and roommate portal built for the MOHE x Google Gemini Hackathon using PHP 8, MySQL (PDO), Tailwind CSS, and Gemini 2.0 Flash API." />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2" />
+    <link rel="shortcut icon" href="../assets/favicon.ico?v=2" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+        rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        accent: '#0088FF',
+                        'accent-light': '#38BDF8',
+                        'accent-dark': '#0066CC'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <link rel="stylesheet" href="../css/style.css?v=3.2" />
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+
+<body id="hero" class="bg-[#EEF2F6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased selection:bg-accent selection:text-white transition-colors duration-300 relative min-h-screen">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+        :class="scrolled ? 'bg-[#F4F7FA]/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5 border-b border-slate-200/70 dark:border-zinc-900' : 'bg-transparent'">
+        <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Case study navigation">
+            <a href="../index.html" class="font-display font-bold text-xl tracking-tight flex items-center gap-2.5 group">
+                <img src="../assets/favicon-192.png" alt="Muhammad Aiman Hafiz" class="w-8 h-8 rounded-full border border-accent/40 shadow-sm object-cover group-hover:scale-105 transition-transform" />
+                <span class="flex items-center">
+                    <span class="text-zinc-900 dark:text-white">aiman</span><span class="text-accent">.hafiz</span>
+                </span>
+                <span class="text-xs font-mono text-zinc-600 dark:text-zinc-400 hidden sm:inline-block border-l border-zinc-200 dark:border-zinc-800 pl-2">
+                    Case Study
+                </span>
+            </a>
+
+            <div class="flex items-center gap-4 sm:gap-6">
+                <a href="../index.html" class="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors nav-link">
+                    Portfolio
+                </a>
+                <a href="projects.html" class="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors nav-link">
+                    Projects
+                </a>
+                <a href="https://aiman029.github.io/rental/" target="_blank" rel="noopener noreferrer"
+                    class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all">
+                    <span>Live Demo</span>
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+
+                <button @click="toggleTheme()" type="button" aria-label="Toggle visual theme"
+                    class="p-2 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors">
+                    <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:none;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-24 pb-20">
+        <!-- ==================== HERO & BREADCRUMBS ==================== -->
+        <section class="max-w-6xl mx-auto px-6 mb-14">
+            <nav class="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6" aria-label="Breadcrumb">
+                <a href="../index.html" class="hover:text-accent transition-colors">Home</a>
+                <span>/</span>
+                <a href="projects.html" class="hover:text-accent transition-colors">Projects</a>
+                <span>/</span>
+                <span class="text-zinc-800 dark:text-zinc-300 font-semibold truncate">UpsiRent-I (Gemini Hackathon)</span>
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-sky-50 dark:bg-accent/15 text-accent border border-sky-200 dark:border-accent/30 font-medium">
+                    MOHE x Google Gemini Hackathon &bull; Team Markos
+                </span>
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-medium">
+                    Live Interactive Demo Available
+                </span>
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                    PHP 8 (PDO) &bull; MySQL &bull; Gemini 2.0 Flash
+                </span>
+            </div>
+
+            <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-zinc-900 dark:text-white tracking-tight mb-4 leading-tight">
+                UpsiRent-I: AI Student Housing<br class="hidden sm:inline" /> &amp; Roommate Portal
+            </h1>
+            <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed mb-8">
+                An AI-powered student accommodation, homestay, and roommate matching platform engineered for <span class="font-semibold text-zinc-900 dark:text-white">Universiti Pendidikan Sultan Idris (UPSI)</span> students across Tanjung Malim, Proton City, and Behrang. Combines a server-side <span class="font-semibold text-accent">Google Gemini 2.0 Flash AI Assistant</span> with anti-scam contract checks, a shared rent calculator, verified student 10% auto-discounts, and multi-role RBAC moderation.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-200/70 dark:border-zinc-800">
+                <a href="https://aiman029.github.io/rental/" target="_blank" rel="noopener noreferrer"
+                    class="btn-shimmer inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-white font-medium text-sm px-6 py-3 rounded-full transition-all shadow-lg shadow-accent/20">
+                    <span>Open Live Website</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+
+                <a href="../assets/upsirental/proposal-upsirent-i.pdf" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-accent dark:hover:bg-accent dark:hover:text-white font-medium text-sm px-6 py-3 rounded-full transition-colors shadow-sm">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>View Hackathon Proposal (PDF)</span>
+                </a>
+
+                <a href="https://github.com/Aiman029/rental" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 hover:border-accent text-zinc-800 dark:text-zinc-200 font-medium text-sm px-6 py-3 rounded-full transition-colors bg-white/70 dark:bg-zinc-900">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span>GitHub Repo</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== KEY METRICS STRIP ==================== -->
+        <section class="max-w-6xl mx-auto px-6 mb-16">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="project-card p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                    <div class="text-xs font-mono text-zinc-500 uppercase mb-1">AI Engine</div>
+                    <div class="font-display font-bold text-lg text-accent">Gemini 2.0 Flash</div>
+                    <p class="text-xs text-zinc-500 mt-1">Server-side cURL proxy + fallback</p>
+                </div>
+                <div class="project-card p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                    <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Database Schema</div>
+                    <div class="font-display font-bold text-lg text-zinc-900 dark:text-white">7 Relational Tables</div>
+                    <p class="text-xs text-zinc-500 mt-1">MySQL 8 + 100% PDO prepared</p>
+                </div>
+                <div class="project-card p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                    <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Access Control</div>
+                    <div class="font-display font-bold text-lg text-zinc-900 dark:text-white">4 RBAC Roles</div>
+                    <p class="text-xs text-zinc-500 mt-1">Student, Verified, Landlord, Admin</p>
+                </div>
+                <div class="project-card p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                    <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Compliance</div>
+                    <div class="font-display font-bold text-lg text-emerald-600 dark:text-emerald-400">PDPA 2010 Ready</div>
+                    <p class="text-xs text-zinc-500 mt-1">Bcrypt, CSRF tokens &amp; XSS guard</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INTERACTIVE SCREENSHOT GALLERY ==================== -->
+        <section class="max-w-6xl mx-auto px-6 mb-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <p class="text-xs font-mono text-accent uppercase tracking-widest mb-2">Interactive UI Showcase</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-zinc-900 dark:text-white">
+                        Application Modules &amp; Screens
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" @click="prevSlide()"
+                        class="w-9 h-9 rounded-full border border-zinc-300 dark:border-zinc-700 flex items-center justify-center hover:border-accent hover:text-accent transition-colors"
+                        aria-label="Previous screenshot">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <span class="text-xs font-mono text-zinc-500 px-2" x-text="`${activeIndex + 1} / ${screens.length}`"></span>
+                    <button type="button" @click="nextSlide()"
+                        class="w-9 h-9 rounded-full border border-zinc-300 dark:border-zinc-700 flex items-center justify-center hover:border-accent hover:text-accent transition-colors"
+                        aria-label="Next screenshot">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen Selector Pills -->
+            <div class="flex flex-wrap gap-2 mb-5">
+                <template x-for="(screen, idx) in screens" :key="screen.label">
+                    <button type="button" @click="activeIndex = idx"
+                        :class="activeIndex === idx ? 'bg-accent text-white border-accent shadow-sm' : 'bg-white/70 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:border-accent'"
+                        class="text-xs font-mono px-3.5 py-2 rounded-full border transition-all"
+                        x-text="screen.label">
+                    </button>
+                </template>
+            </div>
+
+            <!-- Active Screen Display -->
+            <div class="project-card rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                <div class="bg-zinc-950/90 p-3 sm:p-5 flex items-center justify-center">
+                    <img :src="screens[activeIndex].src" :alt="screens[activeIndex].title"
+                        class="w-full max-h-[540px] object-contain rounded-xl shadow-2xl border border-white/10" />
+                </div>
+                <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zinc-200/70 dark:border-zinc-800">
+                    <div>
+                        <span class="text-[11px] font-mono text-accent uppercase tracking-wider" x-text="screens[activeIndex].tag"></span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white mt-0.5" x-text="screens[activeIndex].title"></h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1 max-w-3xl leading-relaxed" x-text="screens[activeIndex].description"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ARCHITECTURE & SECURITY ==================== -->
+        <section class="max-w-6xl mx-auto px-6 mb-20">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="project-card p-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-accent flex items-center justify-center font-bold font-mono">AI</div>
+                    <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white">
+                        Gemini 2.0 Flash Proxy &amp; Fallback Engine
+                    </h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Rather than exposing API keys on the browser, UpsiRent-I routes AI queries through a hardened server-side PHP cURL proxy (<code class="font-mono text-xs text-accent">api/gemini_proxy.php</code>). Live rental listings from MySQL are dynamically injected into the prompt context so students get accurate UPSI housing suggestions, contract red-flag audits, and monthly living cost estimates. If no API key is present or network latency occurs, an intelligent local fallback engine responds seamlessly.
+                    </p>
+                </div>
+
+                <div class="project-card p-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-accent flex items-center justify-center font-bold font-mono">SEC</div>
+                    <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white">
+                        Production-Grade Security &amp; RBAC
+                    </h3>
+                    <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        <li><strong class="text-zinc-900 dark:text-white">SQL Injection Defense:</strong> 100% PDO prepared statements with bound parameters across all 7 tables.</li>
+                        <li><strong class="text-zinc-900 dark:text-white">Auth &amp; Sessions:</strong> Bcrypt password hashing (<code class="font-mono text-xs">PASSWORD_BCRYPT</code>) and server-side RBAC guards (<code class="font-mono text-xs">requireRole()</code>).</li>
+                        <li><strong class="text-zinc-900 dark:text-white">CSRF &amp; XSS:</strong> Cryptographic CSRF tokens on every POST action plus strict HTML output escaping.</li>
+                        <li><strong class="text-zinc-900 dark:text-white">PDPA 2010 Consent:</strong> Mandatory client and server consent validation for student matric card verification and roommate listings.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROPOSAL CTA ==================== -->
+        <section class="max-w-4xl mx-auto px-6">
+            <div class="project-card p-8 sm:p-10 rounded-3xl border border-zinc-200 dark:border-zinc-800 text-center space-y-5">
+                <p class="text-xs font-mono text-accent uppercase tracking-widest">Hackathon Documentation</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-zinc-900 dark:text-white">
+                    Read the Full MOHE Gemini Hackathon Proposal
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                    Review the complete problem statement, target impact for UPSI students, system architecture diagrams, and feature roadmap prepared by Team Markos.
+                </p>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <a href="../assets/upsirental/proposal-upsirent-i.pdf" target="_blank" rel="noopener noreferrer"
+                        class="btn-shimmer inline-flex items-center gap-2 bg-accent hover:bg-accent-light text-white font-medium text-sm px-7 py-3 rounded-full shadow-lg shadow-accent/20 transition-all">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Open Proposal PDF</span>
+                    </a>
+                    <a href="https://aiman029.github.io/rental/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 hover:border-accent text-zinc-800 dark:text-zinc-200 font-medium text-sm px-6 py-3 rounded-full transition-colors">
+                        <span>Launch Live Demo &nearr;</span>
+                    </a>
+                    <a href="projects.html"
+                        class="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium text-sm px-6 py-3 rounded-full hover:border-accent transition-colors">
+                        <span>&larr; Back to All Projects</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-zinc-200/80 dark:border-zinc-900 py-10 text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                &copy; 2026 Muhammad Aiman Hafiz Bin Rosli &bull; Bachelor of Software Engineering (Hons), UPSI
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="../index.html" class="hover:text-accent transition-colors">Home</a>
+                <a href="projects.html" class="hover:text-accent transition-colors">Projects</a>
+                <a href="https://aiman029.github.io/rental/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Live Demo</a>
+                <a href="https://github.com/Aiman029/rental" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function upsiRentalCaseStudyApp() {
+            return {
+                dark: localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
+                scrolled: false,
+                showBackToTop: false,
+                activeIndex: 0,
+
+                screens: [
+                    {
+                        label: 'Home & Search',
+                        tag: 'FR003 / FR004 • Discovery Hub',
+                        title: 'UPSI Student Housing & Quick Utility Portal',
+                        description: 'Main landing portal with real-time filters by area (Tanjung Malim, Proton City, Behrang), availability, maximum budget, keyword search, and quick-launch cards for Gemini AI, Rent Calculator, UPSI Bus Schedule, and Anti-Scam Guide.',
+                        src: '../assets/upsirental/home.png'
+                    },
+                    {
+                        label: 'Gemini AI Assistant',
+                        tag: 'FR011 • Gemini 2.0 Flash',
+                        title: 'UPSI Gemini AI Rental & Contract Advisor',
+                        description: 'Interactive AI assistant powered by server-side Gemini proxy + intelligent local fallback. Recommends housing by budget/campus distance (KSAJS/KSAS), flags suspicious tenancy contract clauses, and estimates monthly student budgets.',
+                        src: '../assets/upsirental/gemini-ai.png'
+                    },
+                    {
+                        label: 'Property Details',
+                        tag: 'FR005 / FR006 • Airbnb-Style Gallery',
+                        title: 'Room-by-Room Gallery & Inventory Checklist',
+                        description: 'Detailed property inspection modal featuring room thumbnails, furniture/WiFi/laundry/security checklists, Google Maps location launch, alumni reviews, and one-click WhatsApp landlord contact.',
+                        src: '../assets/upsirental/property-details.png'
+                    },
+                    {
+                        label: 'Comparison',
+                        tag: 'Decision Support',
+                        title: 'Side-by-Side Property Comparison Matrix',
+                        description: 'Enables students to compare multiple shortlisted rental houses side-by-side across rent, distance, amenities, and verified discount pricing.',
+                        src: '../assets/upsirental/property-comparison.png'
+                    },
+                    {
+                        label: 'Rent Calculator',
+                        tag: 'FR007 • Cost Splitter',
+                        title: 'Interactive Rent & Utility Split Calculator',
+                        description: 'Sliders for gross rent (RM 200–RM 2,500) and roommate headcount (1–10) with shared Unifi, TNB, water, and Coway cost breakdown plus pre-filled WhatsApp sharing.',
+                        src: '../assets/upsirental/rent-calculator.png'
+                    },
+                    {
+                        label: 'Roommate Hub',
+                        tag: 'FR016 • Community Matching',
+                        title: 'Gender-Filtered Student Roommate Hub',
+                        description: 'Moderated roommate listing board with Siswa/Siswi gender filters, area search, and PDPA 2010 compliant submission forms.',
+                        src: '../assets/upsirental/roommate-hub.png'
+                    },
+                    {
+                        label: 'Landlord Portal',
+                        tag: 'FR013 / FR015 • Supply Side',
+                        title: 'Landlord Dashboard & Approval Tracker',
+                        description: 'Dedicated portal for property owners to publish rental/homestay listings with multi-photo uploads and monitor Admin moderation statuses.',
+                        src: '../assets/upsirental/landlord-dashboard.png'
+                    },
+                    {
+                        label: 'Admin Moderation',
+                        tag: 'FR021 / FR022 • Governance',
+                        title: 'Admin Moderation & 10% Student Verification Panel',
+                        description: 'Centralized admin dashboard to review UPSI matric card uploads for automatic 10% student discounts, moderate rental/roommate listings, and manage user RBAC roles.',
+                        src: '../assets/upsirental/admin-moderation.png'
+                    }
+                ],
+
+                toggleTheme() {
+                    this.dark = !this.dark;
+                    localStorage.setItem('theme', this.dark ? 'dark' : 'light');
+                    if (this.dark) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                },
+
+                nextSlide() {
+                    this.activeIndex = (this.activeIndex + 1) % this.screens.length;
+                },
+
+                prevSlide() {
+                    this.activeIndex = (this.activeIndex - 1 + this.screens.length) % this.screens.length;
+                },
+
+                init() {
+                    const updateScroll = () => {
+                        this.scrolled = window.scrollY > 20;
+                        this.showBackToTop = window.scrollY > 300;
+                    };
+                    window.addEventListener('scroll', updateScroll, { passive: true });
+                    updateScroll();
+                }
+            }
+        }
+    </script>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        x-show="showBackToTop" x-cloak
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-3 scale-75"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-3 scale-75"
+        class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 group w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-accent hover:border-accent hover:text-white dark:hover:bg-accent dark:hover:border-accent dark:hover:text-white shadow-lg shadow-black/10 dark:shadow-black/40 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+        title="Back to top" aria-label="Back to top">
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+    <!-- Anti-Inspection & Right Click Protection -->
+    <script defer src="../assets/protect.js"></script>
+</body>
+
+</html>

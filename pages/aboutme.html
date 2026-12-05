@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" x-data="aboutMeApp()" :class="{'dark': dark}" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me | Muhammad Aiman Hafiz</title>
+    <meta name="description"
+        content="Academic foundation, Software Engineering education at UPSI, and industrial training experience at PPKT USM — Muhammad Aiman Hafiz Bin Rosli." />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2" />
+    <link rel="shortcut icon" href="../assets/favicon.ico?v=2" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+        rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Montserrat', 'sans-serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        accent: '#0088FF',
+                        'accent-light': '#38BDF8',
+                        'accent-dark': '#0066CC'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <link rel="stylesheet" href="../css/style.css?v=3.2" />
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+
+<body class="bg-[#EEF2F6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased selection:bg-accent selection:text-white transition-colors duration-300 relative min-h-screen">
+
+    <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+        :class="scrolled ? 'bg-[#F4F7FA]/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5 border-b border-slate-200/70 dark:border-zinc-900' : 'bg-transparent'">
+        <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+            <a href="../index.html" class="font-display font-bold text-xl tracking-tight z-10 flex items-center gap-2.5 group">
+                <img src="../assets/favicon-192.png" alt="Muhammad Aiman Hafiz" class="w-8 h-8 rounded-full border border-accent/40 shadow-sm object-cover group-hover:scale-105 transition-transform" />
+                <span class="flex items-center"><span class="text-zinc-900 dark:text-white">aiman</span><span class="text-accent">.hafiz</span></span>
+            </a>
+
+            <ul class="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium">
+                <li><a href="../index.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Home</a></li>
+                <li><a href="aboutme.html" class="nav-link active text-accent font-medium">About Me</a></li>
+                <li><a href="projects.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Projects</a></li>
+                <li><a href="contact.html" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-3">
+                <button @click="toggleTheme()"
+                    class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                    :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'">
+                    <svg x-show="!dark" class="w-4 h-4 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                    <svg x-show="dark" class="w-4 h-4 text-zinc-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                </button>
+
+                <a href="../assets/resume-muhammad-aiman-hafiz.pdf" target="_blank" download="Resume_Muhammad_Aiman_Hafiz.pdf"
+                    class="hidden md:inline-flex items-center gap-1.5 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-accent hover:border-accent text-sm font-medium px-4 py-2 rounded-full transition-colors">
+                    <svg class="w-3.5 h-3.5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Resume</span>
+                </a>
+
+                <a href="contact.html"
+                    class="hidden md:inline-flex items-center gap-2 btn-shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">
+                    <span>Hire me</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+
+                <button @click="mobileMenu = !mobileMenu"
+                    class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800"
+                    aria-label="Toggle navigation menu">
+                    <svg x-show="!mobileMenu" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg x-show="mobileMenu" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <div x-show="mobileMenu" x-cloak
+            x-transition:enter="transition duration-240 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            x-transition:enter-start="opacity-0 -translate-y-3 scale-[0.98]"
+            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+            x-transition:leave="transition duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+            x-transition:leave-end="opacity-0 -translate-y-2 scale-[0.98]"
+            class="md:hidden bg-[#F4F7FA] dark:bg-zinc-950 border-t border-slate-200/80 dark:border-zinc-900 px-6 py-4 space-y-3 origin-top will-change-transform">
+            <a href="../index.html" @click="mobileMenu = false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent">Home</a>
+            <a href="aboutme.html" class="block text-accent font-medium">About Me</a>
+            <a href="projects.html" @click="mobileMenu = false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent">Projects</a>
+            <a href="contact.html" @click="mobileMenu = false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent">Contact</a>
+            <div class="pt-2 border-t border-zinc-200/70 dark:border-zinc-900 flex flex-col gap-2">
+                <a href="../assets/resume-muhammad-aiman-hafiz.pdf" target="_blank" download="Resume_Muhammad_Aiman_Hafiz.pdf"
+                    class="block text-center border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 py-2 rounded-full text-sm font-medium">Download Resume</a>
+            </div>
+        </div>
+
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div class="scroll-progress-bar" :style="`transform: scaleX(${scrollProgress})`"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ======================================================== -->
+        <!-- PAGE HEADER                                              -->
+        <!-- ======================================================== -->
+        <section class="pt-32 pb-10">
+            <div class="max-w-6xl mx-auto px-6">
+                <a href="../index.html"
+                    class="inline-flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400 hover:text-accent mb-6 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Back to Home</span>
+                </a>
+                <h1 class="font-display font-bold text-4xl md:text-6xl text-zinc-900 dark:text-white tracking-tight mb-4">
+                    About <span class="text-accent">Me</span>
+                </h1>
+                <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+                    Hi, I'm <strong class="font-semibold text-zinc-900 dark:text-white">Muhammad Aiman Hafiz Bin Rosli (Aiman)</strong> &mdash; a final-year Software Engineering undergraduate at Universiti Pendidikan Sultan Idris (UPSI). Passionate about developing user-centered web and mobile applications, ensuring software quality through structured QA, and engineering impactful systems like <span class="text-accent font-medium">UniWise</span>, <span class="text-accent font-medium">Kita Konbini</span>, and <span class="text-accent font-medium">UPSI Rental</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- UNIFIED EDUCATION & EXPERIENCE ROADMAP                   -->
+        <!-- ======================================================== -->
+        <section id="about"
+            class="section-animate py-16 pb-28 border-t border-zinc-200/70 dark:border-zinc-900 relative overflow-hidden">
+            <span id="education" class="sr-only" aria-hidden="true"></span>
+
+            <div class="absolute top-1/4 -right-36 w-96 h-96 rounded-full bg-gradient-to-br from-accent/15 via-sky-500/10 to-transparent blur-3xl pointer-events-none -z-0"
+                aria-hidden="true"></div>
+            <div class="absolute bottom-10 -left-36 w-80 h-80 rounded-full bg-gradient-to-tr from-sky-500/10 via-accent/5 to-transparent blur-3xl pointer-events-none -z-0"
+                aria-hidden="true"></div>
+
+            <div class="max-w-6xl mx-auto px-6 relative z-10">
+                <div class="mb-14 max-w-2xl">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-accent/10 border border-sky-200/80 dark:border-accent/25 text-accent text-xs font-mono font-medium mb-3">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        <span>Journey Roadmap &bull; Education &amp; Industry</span>
+                    </div>
+                    <h2
+                        class="font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white tracking-tight mb-4">
+                        Education &amp; Experience <span class="text-accent">Roadmap</span>
+                    </h2>
+                    <p class="text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        A chronological progression from Multimedia foundations and industrial IT immersion at USM to Software Engineering honours at UPSI.
+                    </p>
+                </div>
+
+                <!-- Continuous Vertical Roadmap Spine -->
+                <div class="relative space-y-10">
+                    <div class="hidden lg:block absolute left-8 top-10 bottom-10 w-[2px] bg-gradient-to-b from-accent via-accent/50 to-sky-400/20"
+                        aria-hidden="true"></div>
+
+                    <!-- ==================================================== -->
+                    <!-- MILESTONE 1: BACHELOR OF SOFTWARE ENGINEERING (UPSI) -->
+                    <!-- ==================================================== -->
+                    <div class="relative lg:pl-20">
+                        <div class="hidden lg:flex absolute left-[21px] top-10 w-7 h-7 rounded-full bg-white dark:bg-zinc-950 border-2 border-accent items-center justify-center shadow-md shadow-accent/30 z-10"
+                            aria-hidden="true">
+                            <span class="w-2.5 h-2.5 rounded-full bg-accent animate-ping"></span>
+                        </div>
+
+                        <article
+                            class="project-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group hover:border-accent transition-all duration-300">
+                            <div
+                                class="absolute -top-24 -right-24 w-72 h-72 bg-accent/10 rounded-full blur-3xl pointer-events-none group-hover:bg-accent/15 transition-colors">
+                            </div>
+
+                            <div
+                                class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-7 border-b border-zinc-200/80 dark:border-zinc-800">
+                                <div class="flex items-start gap-4 sm:gap-5">
+                                    <div
+                                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 via-accent/20 to-indigo-600/15 dark:from-accent/30 dark:via-sky-600/20 dark:to-indigo-900/30 border border-accent/30 flex items-center justify-center text-accent shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                d="M12 14l9-5-9-5-9 5 9 5z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-50 dark:bg-accent/15 text-accent border border-sky-200 dark:border-accent/30">
+                                                EDUCATION &bull; DEGREE
+                                            </span>
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-zinc-600 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800">
+                                                OCT 2023 &ndash; OCT 2027
+                                            </span>
+                                        </div>
+
+                                        <h3
+                                            class="font-display font-bold text-2xl sm:text-3xl text-zinc-900 dark:text-white leading-tight">
+                                            Bachelor of Software Engineering (Honours)
+                                        </h3>
+
+                                        <div
+                                            class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
+                                            <span class="text-zinc-900 dark:text-zinc-100 font-semibold">
+                                                Universiti Pendidikan Sultan Idris (UPSI)
+                                            </span>
+                                            <span class="text-zinc-400">&bull;</span>
+                                            <span class="text-accent font-semibold">
+                                                Educational Software
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">
+                                            Faculty of Computing &amp; Meta-Technology &bull; Tanjung Malim, Perak, Malaysia
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-row lg:flex-col items-start lg:items-end justify-between gap-2 shrink-0">
+                                    <span class="badge-status badge-status-live">
+                                        <span class="status-ping" aria-hidden="true"><span
+                                                class="ping-ring"></span><span class="ping-dot"></span></span>
+                                        <span>Current &bull; Year 4 (Sem 7)</span>
+                                    </span>
+                                    <span class="text-xs font-mono text-accent font-semibold">
+                                        CGPA: 3.47 / 4.00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="py-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed space-y-3">
+                                <p>
+                                    Combining formal software theory with applied engineering: translating system requirements into structured SRS, UML diagrams, and 3NF relational databases alongside building full-stack web and mobile applications.
+                                </p>
+                            </div>
+
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white/70 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 mb-6 text-center sm:text-left">
+                                <div class="p-2 sm:p-3 sm:border-r border-zinc-200/70 dark:border-zinc-800">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">CGPA</div>
+                                    <div class="font-bold text-sm text-accent mt-0.5">3.47 / 4.00</div>
+                                    <div class="text-[11px] text-zinc-500">Current Standing</div>
+                                </div>
+                                <div class="p-2 sm:p-3 sm:border-r border-zinc-200/70 dark:border-zinc-800">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">Expected Grad</div>
+                                    <div class="font-bold text-sm text-zinc-900 dark:text-white mt-0.5">October 2027</div>
+                                    <div class="text-[11px] text-zinc-500">B.SE (Hons)</div>
+                                </div>
+                                <div class="p-2 sm:p-3">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">Internship Window</div>
+                                    <div class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">Feb &ndash; Aug 2027</div>
+                                    <div class="text-[11px] text-zinc-500">6-Month Placement</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                                <div>
+                                    <span
+                                        class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2.5">Relevant Coursework &amp; Academic Foundations</span>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Software Engineering Principles</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Requirements &amp; SRS</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Software Testing &amp; QA</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Data Structures &amp; Algorithms</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Web Application Dev</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Human-Computer Interaction</span>
+                                    </div>
+                                </div>
+
+                                <a href="../assets/degree-transcript.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-accent dark:hover:bg-accent dark:hover:text-white text-xs font-medium font-mono transition-colors shrink-0 shadow-sm">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                    <span>View Degree Transcript (PDF)</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ==================================================== -->
+                    <!-- MILESTONE 2: PPKT USM INTERNSHIP EXPERIENCE          -->
+                    <!-- ==================================================== -->
+                    <div id="experience" class="relative lg:pl-20 scroll-mt-24">
+                        <div class="hidden lg:flex absolute left-[21px] top-10 w-7 h-7 rounded-full bg-white dark:bg-zinc-950 border-2 border-accent items-center justify-center shadow-md shadow-accent/30 z-10"
+                            aria-hidden="true">
+                            <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                        </div>
+
+                        <article
+                            class="project-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group hover:border-accent transition-all duration-300">
+
+                            <div
+                                class="absolute -top-24 -right-24 w-72 h-72 bg-accent/10 rounded-full blur-3xl pointer-events-none group-hover:bg-accent/15 transition-colors">
+                            </div>
+
+                            <div
+                                class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-8 border-b border-zinc-200/80 dark:border-zinc-800">
+                                <div class="flex items-start gap-4 sm:gap-5">
+                                    <div
+                                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 via-accent/20 to-indigo-600/15 dark:from-accent/30 dark:via-sky-600/20 dark:to-indigo-900/30 border border-accent/30 flex items-center justify-center text-accent shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-50 dark:bg-accent/15 text-accent border border-sky-200 dark:border-accent/30">
+                                                INTERNSHIP &bull; INDUSTRIAL TRAINING
+                                            </span>
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-zinc-600 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800">
+                                                JUL 2022 &ndash; NOV 2022
+                                            </span>
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-zinc-600 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800">
+                                                On-Site &bull; Penang, Malaysia
+                                            </span>
+                                        </div>
+
+                                        <h3
+                                            class="font-display font-bold text-2xl sm:text-3xl text-zinc-900 dark:text-white leading-tight">
+                                            Graphic Designer &amp; Digital Media Intern
+                                        </h3>
+
+                                        <div
+                                            class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
+                                            <span class="text-zinc-900 dark:text-zinc-100 font-semibold">
+                                                Pusat Pengetahuan, Komunikasi &amp; Teknologi (PPKT)
+                                            </span>
+                                            <span class="text-zinc-400">&bull;</span>
+                                            <span class="text-accent font-semibold">
+                                                Universiti Sains Malaysia (USM)
+                                            </span>
+                                        </div>
+                                        <p class="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">
+                                            Official Centralized IT &amp; Digital Infrastructure Division &bull; APEX
+                                            Research University
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-row lg:flex-col items-start lg:items-end justify-between gap-2 shrink-0">
+                                    <span class="badge-status badge-status-live">
+                                        <span class="status-ping" aria-hidden="true"><span
+                                                class="ping-ring"></span><span class="ping-dot"></span></span>
+                                        <span>Verified Industrial Training</span>
+                                    </span>
+                                    <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                                        Supervised by Senior IT Officers
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="py-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                Completed an industrial training internship at USM's primary IT operations center (PPKT). Spearheaded institutional graphic design for departmental social channels and marketing collaterals, developed interactive e-magazine publication layouts, and assisted in campus-wide IT infrastructure setup and PC deployment across lecture halls.
+                            </div>
+
+                            <div class="grid md:grid-cols-3 gap-4 lg:gap-5 mb-8">
+                                <!-- Pillar 1 -->
+                                <div
+                                    class="p-5 rounded-2xl bg-white/80 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 hover:border-accent/60 transition-colors">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div
+                                            class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-accent flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-display font-bold text-sm text-zinc-900 dark:text-white">
+                                                Institutional Branding &amp; Graphics</h4>
+                                            <span
+                                                class="text-[10px] font-mono text-accent uppercase tracking-wider">Digital Media &bull; Social Channels</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                        Designed digital festive posters and marketing collateral for departmental social channels and internal communications, maintaining official institutional branding standards.
+                                    </p>
+                                </div>
+
+                                <!-- Pillar 2 -->
+                                <div
+                                    class="p-5 rounded-2xl bg-white/80 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 hover:border-accent/60 transition-colors">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div
+                                            class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-display font-bold text-sm text-zinc-900 dark:text-white">
+                                                E-Magazine Layouts &amp; Publishing</h4>
+                                            <span
+                                                class="text-[10px] font-mono text-purple-600 dark:text-purple-400 uppercase tracking-wider">Editorial &bull; Digital Publication</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                        Developed e-magazine layouts, managing page structuring, typography, and visual assets for digital publication.
+                                    </p>
+                                </div>
+
+                                <!-- Pillar 3 -->
+                                <div
+                                    class="p-5 rounded-2xl bg-white/80 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 hover:border-accent/60 transition-colors">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div
+                                            class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-display font-bold text-sm text-zinc-900 dark:text-white">IT
+                                                Infrastructure &amp; PC Deployment</h4>
+                                            <span
+                                                class="text-[10px] font-mono text-blue-600 dark:text-blue-400 uppercase tracking-wider">Hardware &bull; Systems Rollout</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                        Assisted in IT infrastructure setup and PC deployment across lecture halls, including workstation configuration, software installations, and hardware verification.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-2xl bg-white/70 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 mb-8 text-center sm:text-left">
+                                <div class="p-2 sm:p-3 border-r border-zinc-200/70 dark:border-zinc-800 last:border-r-0">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">Entity</div>
+                                    <div class="font-bold text-sm text-zinc-900 dark:text-white mt-0.5">PPKT, USM</div>
+                                    <div class="text-[11px] text-zinc-500">Centralized IT Division</div>
+                                </div>
+                                <div class="p-2 sm:p-3 border-r border-zinc-200/70 dark:border-zinc-800 last:border-r-0">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">Brand Standard</div>
+                                    <div class="font-bold text-sm text-accent mt-0.5">100% Institutional</div>
+                                    <div class="text-[11px] text-zinc-500">Official USM Identity</div>
+                                </div>
+                                <div class="p-2 sm:p-3 border-r border-zinc-200/70 dark:border-zinc-800 last:border-r-0">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">Media Publishing</div>
+                                    <div class="font-bold text-sm text-zinc-900 dark:text-white mt-0.5">E-Magazines &amp; Posters</div>
+                                    <div class="text-[11px] text-zinc-500">Social &amp; Editorial</div>
+                                </div>
+                                <div class="p-2 sm:p-3">
+                                    <div class="text-[11px] font-mono text-zinc-400 uppercase">IT Deployment</div>
+                                    <div class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">Lecture Halls</div>
+                                    <div class="text-[11px] text-zinc-500">Workstation Verification</div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800">
+                                <div>
+                                    <span
+                                        class="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-2">Core
+                                        Competencies Applied</span>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Digital
+                                            Graphic Design</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Institutional
+                                            Branding</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Marketing
+                                            Collateral</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">E-Magazine
+                                            Layout</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Typography
+                                            &amp; Visual Assets</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">IT
+                                            Infrastructure Setup</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Workstation
+                                            Configuration</span>
+                                        <span
+                                            class="text-xs px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-mono">Hardware
+                                            Verification</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </article>
+                    </div>
+
+                    <!-- ==================================================== -->
+                    <!-- MILESTONE 3: DIPLOMA IN MULTIMEDIA (KPTM IPOH)       -->
+                    <!-- ==================================================== -->
+                    <div class="relative lg:pl-20">
+                        <div class="hidden lg:flex absolute left-[21px] top-10 w-7 h-7 rounded-full bg-white dark:bg-zinc-950 border-2 border-accent items-center justify-center shadow-md shadow-accent/30 z-10"
+                            aria-hidden="true">
+                            <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                        </div>
+
+                        <article
+                            class="project-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group hover:border-accent transition-all duration-300">
+                            <div
+                                class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-zinc-200/80 dark:border-zinc-800">
+                                <div class="flex items-start gap-4 sm:gap-5">
+                                    <div
+                                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 via-accent/20 to-indigo-600/15 dark:from-accent/30 dark:via-sky-600/20 dark:to-indigo-900/30 border border-accent/30 flex items-center justify-center text-accent shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-50 dark:bg-accent/15 text-accent border border-sky-200 dark:border-accent/30">
+                                                EDUCATION &bull; DIPLOMA
+                                            </span>
+                                            <span
+                                                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-zinc-600 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800">
+                                                JUL 2020 &ndash; NOV 2022
+                                            </span>
+                                        </div>
+
+                                        <h3
+                                            class="font-display font-bold text-2xl sm:text-3xl text-zinc-900 dark:text-white leading-tight">
+                                            Diploma in Multimedia
+                                        </h3>
+
+                                        <div
+                                            class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
+                                            <span class="text-zinc-900 dark:text-zinc-100 font-semibold">
+                                                Kolej Poly-Tech MARA (KPTM) Ipoh
+                                            </span>
+                                            <span class="text-zinc-400">&bull;</span>
+                                            <span class="text-accent font-semibold">
+                                                Perak, Malaysia
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="flex flex-row lg:flex-col items-start lg:items-end justify-between gap-2 shrink-0">
+                                    <span
+                                        class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40">
+                                        7-Time Dean's List Award
+                                    </span>
+                                    <span class="text-xs font-mono text-accent font-semibold">
+                                        CGPA: 3.90 / 4.00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                Graduated with distinction, achieving a <strong class="text-zinc-900 dark:text-white">7-Time Dean's List Award</strong> streak across every single semester (Semesters 1 through 7). Built a strong creative and technical foundation in digital media, UI/UX design, visual communication, and interactive authoring.
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-zinc-200/70 dark:border-zinc-900 py-10 text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                &copy; 2026 Muhammad Aiman Hafiz Bin Rosli &bull; Bachelor of Software Engineering (Hons), UPSI
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6">
+                <a href="../index.html" class="hover:text-accent transition-colors">Home</a>
+                <a href="aboutme.html" class="hover:text-accent transition-colors">About Me</a>
+                <a href="projects.html" class="hover:text-accent transition-colors">Projects</a>
+                <a href="contact.html" class="hover:text-accent transition-colors">Contact</a>
+                <a href="../assets/resume-muhammad-aiman-hafiz.pdf" target="_blank" download="Resume_Muhammad_Aiman_Hafiz.pdf" class="hover:text-accent transition-colors">Resume (PDF)</a>
+                <a href="https://github.com/Aiman029" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">GitHub</a>
+                <a href="https://www.linkedin.com/in/aiman-hafiz712" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function aboutMeApp() {
+            return {
+                dark: localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
+                scrolled: false,
+                showBackToTop: false,
+                scrollProgress: 0,
+                mobileMenu: false,
+
+                toggleTheme() {
+                    this.dark = !this.dark;
+                    localStorage.setItem('theme', this.dark ? 'dark' : 'light');
+                    if (this.dark) {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                },
+
+                init() {
+                    const updateScroll = () => {
+                        const winScroll = window.scrollY || document.documentElement.scrollTop;
+                        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                        this.scrolled = winScroll > 20;
+                        this.showBackToTop = winScroll > 300;
+                        this.scrollProgress = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
+                    };
+                    window.addEventListener('scroll', updateScroll, { passive: true });
+                    window.addEventListener('resize', updateScroll, { passive: true });
+                    updateScroll();
+                }
+            }
+        }
+    </script>
+
+    <!-- Floating Back to Top Button -->
+    <button type="button" @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        x-show="showBackToTop" x-cloak
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-3 scale-75"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-3 scale-75"
+        class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 group w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-accent hover:border-accent hover:text-white dark:hover:bg-accent dark:hover:border-accent dark:hover:text-white shadow-lg shadow-black/10 dark:shadow-black/40 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+        title="Back to top" aria-label="Back to top">
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+    <!-- Anti-Inspection & Right Click Protection -->
+    <script defer src="../assets/protect.js"></script>
+</body>
+
+</html>

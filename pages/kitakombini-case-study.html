@@ -36,9 +36,9 @@
                         mono: ['JetBrains Mono', 'monospace']
                     },
                     colors: {
-                        accent: '#FF6B2B',
-                        'accent-light': '#FF8F5C',
-                        'accent-dark': '#E55315'
+                        accent: '#0088FF',
+                        'accent-light': '#38BDF8',
+                        'accent-dark': '#0066CC'
                     }
                 }
             }
@@ -58,11 +58,11 @@
     </script>
 </head>
 
-<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased selection:bg-accent selection:text-white transition-colors duration-300 relative min-h-screen">
+<body class="bg-[#EEF2F6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased selection:bg-accent selection:text-white transition-colors duration-300 relative min-h-screen">
 
     <!-- ==================== HEADER ==================== -->
     <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-        :class="scrolled ? 'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
+        :class="scrolled ? 'bg-[#F4F7FA]/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5' : 'bg-transparent'">
         <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
             <a href="../index.html" class="flex items-center gap-2 group">
                 <span class="font-display font-black text-xl text-zinc-900 dark:text-white group-hover:text-accent transition-colors">
@@ -119,7 +119,7 @@
 
             <!-- Hero Badges -->
             <div class="flex flex-wrap items-center gap-2 mb-4">
-                <span class="text-xs font-mono px-3 py-1 rounded-full bg-orange-50 dark:bg-accent/15 text-accent border border-orange-200 dark:border-accent/30 font-medium">
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-sky-50 dark:bg-accent/15 text-accent border border-sky-200 dark:border-accent/30 font-medium">
                     DES3073 Software Engineering Project
                 </span>
                 <span class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-medium">
@@ -267,7 +267,7 @@
             <div class="grid lg:grid-cols-2 gap-10 items-start">
                 <!-- Client Pain Points -->
                 <div class="p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800">
-                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-accent flex items-center justify-center font-bold font-mono mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-accent flex items-center justify-center font-bold font-mono mb-4">
                         01
                     </div>
                     <h2 class="font-display font-bold text-2xl text-zinc-900 dark:text-white mb-3">
@@ -691,7 +691,7 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-zinc-100 dark:border-zinc-900 py-8 bg-white dark:bg-zinc-950">
+    <footer class="border-t border-zinc-100 dark:border-zinc-900 py-8 bg-[#EEF2F6] dark:bg-zinc-950">
         <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
             <div>
                 &copy; 2026 Muhammad Aiman Hafiz Bin Rosli &bull; Software Engineering Portfolio
